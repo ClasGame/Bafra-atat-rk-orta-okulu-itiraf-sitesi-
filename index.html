@@ -1,392 +1,334 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b1b">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bafra Atatürk Ortaokulu İtiraf Sitesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070a18;--panel:#10172b;--cyan:#42e8ff;--pink:#ff4fc8;--purple:#9b7bff;--muted:#aab4ce;--line:#263452}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:#f5f7ff;background:radial-gradient(ellipse at 15% 0%,#17244a 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#321744 0,transparent 35%),var(--bg)}
-header{text-align:center;padding:38px 16px 24px}
-h1{margin:0 auto 10px;max-width:850px;font-size:clamp(25px,5vw,42px);letter-spacing:1px;text-transform:uppercase;color:#fff;text-shadow:0 0 10px #42e8ff,0 0 24px #9b7bff}
-.subtitle{color:var(--muted);font-size:14px}
-.wrap{width:min(760px,calc(100% - 28px));margin:0 auto 60px}
-.panel{background:linear-gradient(145deg,rgba(18,27,51,.96),rgba(12,15,33,.96));border:1px solid #304064;border-radius:18px;padding:20px;box-shadow:0 0 22px #42e8ff16,0 0 32px #ff4fc811;margin-bottom:18px}
-.notice{font-size:13px;line-height:1.55;color:#c5cee3;border-left:3px solid var(--pink);padding-left:12px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.admin-corner{position:fixed;top:14px;right:14px;z-index:9;width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(145deg,#202b47,#111a31);color:#42e8ff;border:1px solid #52658d;box-shadow:0 4px 16px #0008,0 0 14px #42e8ff22}.admin-corner svg{width:25px;height:25px;display:block}.admin-corner:focus-visible{outline:2px solid #42e8ff;outline-offset:3px}.floating-compose{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;padding:0;font-size:38px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:8;box-shadow:0 6px 24px #0008,0 0 22px #42e8ff66}
-body{padding-bottom:92px}
-button{-webkit-tap-highlight-color:transparent;appearance:none;border:0;border-radius:12px;padding:12px 17px;font-weight:700;cursor:pointer;color:#07101c;background:linear-gradient(100deg,var(--cyan),#9b7bff);box-shadow:0 0 14px #42e8ff38;transition:filter .15s ease,transform .15s ease}
-button:focus{outline:none}
-button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-button:active{filter:brightness(.92);transform:scale(.98)}
-.admin-corner:active{background:linear-gradient(145deg,#202b47,#111a31);color:#42e8ff}
-button.secondary{background:#202b47;color:#eaf1ff;border:1px solid #405174;box-shadow:none}
-button.danger{background:#54213d;color:#fff;border:1px solid #a43e78;box-shadow:none}
-button:disabled{opacity:.55;cursor:not-allowed}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.topline h2{margin:0;font-size:19px}
-#count{color:var(--cyan);font-size:13px}
-#status{font-size:13px;color:var(--muted);margin-top:12px;min-height:18px}
-.post{padding:16px;border:1px solid var(--line);border-radius:14px;background:#0b1224;margin:12px 0;overflow-wrap:anywhere}
-.posthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.author{font-weight:700;color:var(--cyan)}
-.date{font-size:11px;color:#8d9bb8}
-.message{white-space:pre-wrap;line-height:1.55;font-size:15px}
-.post .delete{margin-top:12px;padding:8px 12px;font-size:12px}.post .own-delete{margin-left:8px;background:#202b47;color:#eaf1ff;border:1px solid #52658d;box-shadow:none}.post .own-delete svg{width:14px;height:14px;vertical-align:-2px;margin-right:5px}.moderation{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.moderation select{max-width:170px;background:#080f20;color:#fff;border:1px solid #3b4c70;border-radius:10px;padding:9px}.moderation button{padding:9px 11px;font-size:12px}.moderation .revoke{background:#54213d;color:#fff}.hidden-for-ban{display:none!important}
-.empty{text-align:center;color:#9eabc5;padding:28px 10px}
-.modal{position:fixed;inset:0;background:#02040bd9;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
-.modal.open{display:flex}
-.admin-modal{background:rgba(2,4,11,.42);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);z-index:20}
-.admin-dialog{max-width:440px;border-color:#52658d;box-shadow:0 18px 60px #000b,0 0 30px #42e8ff26}
-.admin-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.admin-heading h2{margin:0}
-.close-admin{width:36px;height:36px;padding:0;font-size:25px;line-height:1}
-.admin-modal .admin{display:block;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
-.dialog{width:min(540px,100%);background:#111a31;border:1px solid #4a5c88;border-radius:18px;padding:22px;box-shadow:0 0 30px #42e8ff30}
-.dialog h2{margin:0 0 14px}
-textarea,input{width:100%;border:1px solid #3b4c70;border-radius:12px;background:#080f20;color:white;padding:13px;font:inherit;outline:none}
-textarea{min-height:150px;resize:vertical}
-textarea:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #42e8ff19}
-.small{font-size:12px;color:#aab4ce;line-height:1.5}
-.dialog .actions{justify-content:flex-end}
-.admin{display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
-.admin.show{display:block}
-.adminrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.adminrow input{flex:1;min-width:150px}
-footer{text-align:center;color:#71809f;font-size:12px;padding:10px 0 28px}
-@media(max-width:480px){.panel{padding:16px}.topline{align-items:flex-start}}
+:root{color-scheme:dark;--bg:#090d1c;--ink:#e9edff;--mut:#8f9bc4;--card:#101733;--line:#243062;--cy:#22e6ff;--pk:#ff2e7e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(900px 400px at 50% -60px,rgba(34,230,255,.13),transparent 70%),var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;padding-bottom:120px}
+header{position:relative;text-align:center;padding:calc(58px + env(safe-area-inset-top,0px)) 20px 26px;border-bottom:2px solid var(--cy);box-shadow:0 8px 26px -10px rgba(34,230,255,.6)}
+h1{margin:0 auto;max-width:720px;font-size:clamp(1.5rem,6.4vw,2.7rem);line-height:1.15;font-weight:900;letter-spacing:.01em;color:#fff;text-shadow:0 0 6px rgba(34,230,255,.75),0 0 22px rgba(34,230,255,.35)}
+.note{max-width:640px;margin:14px auto 0;font-size:.74rem;line-height:1.5;color:#9aa6cf}
+main{max-width:640px;margin:0 auto;padding:0 16px}
+h2{margin:28px 0 14px;text-align:center;font-size:1.5rem;font-weight:900;letter-spacing:.08em;color:#fff;text-shadow:0 0 8px rgba(255,46,126,.75),0 0 22px rgba(255,46,126,.3)}
+.card{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:rgba(34,230,255,.6);box-shadow:0 0 14px rgba(34,230,255,.22)}
+.av{width:44px;height:44px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(34,230,255,.55),0 0 10px rgba(34,230,255,.4)}
+.body{min-width:0;flex:1}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.name{font-weight:900;font-size:.9rem;color:var(--cy);text-shadow:0 0 8px rgba(34,230,255,.45)}
+.time{font-size:.74rem;color:var(--mut)}
+.txt{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#fff}
+.del{margin-top:8px;background:none;border:1px solid rgba(255,46,126,.5);color:var(--pk);font:inherit;font-size:.8rem;font-weight:700;padding:4px 12px;border-radius:8px;cursor:pointer;transition:background .2s,box-shadow .2s}
+.del:hover{background:rgba(255,46,126,.12);box-shadow:0 0 10px rgba(255,46,126,.35)}
+.empty{text-align:center;color:var(--mut);padding:36px 12px}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border-radius:50%;border:0;background:var(--pk);color:#fff;font-size:2.4rem;line-height:1;font-weight:400;cursor:pointer;box-shadow:0 0 0 3px rgba(255,46,126,.25),0 0 22px rgba(255,46,126,.65)}
+.fab:active{transform:translateX(-50%) scale(.94)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+dialog{width:min(92vw,520px);background:var(--card);border:1px solid var(--cy);border-radius:16px;padding:20px;color:var(--ink);font-family:inherit;box-shadow:0 0 26px rgba(34,230,255,.3)}
+dialog::backdrop{background:rgba(4,6,16,.72)}
+dialog h3{margin:0 0 10px;font-size:1.15rem;font-weight:900}
+textarea{width:100%;min-height:140px;resize:vertical;background:#0b1129;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:1rem}
+textarea:focus{border-color:var(--cy);box-shadow:0 0 10px rgba(34,230,255,.4)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.cnt{font-size:.8rem;color:var(--mut)}
+.err{color:#ff7aa8;font-size:.85rem;font-weight:700;min-height:1.3em;margin-top:6px}
+.btns{display:flex;gap:8px}
+.btn{font:inherit;font-weight:900;border-radius:10px;padding:10px 18px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--pk);border-color:var(--pk);color:#fff;box-shadow:0 0 12px rgba(255,46,126,.5)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.adm{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(34,230,255,.6);background:rgba(34,230,255,.08);color:var(--cy);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 12px rgba(34,230,255,.35)}
+.adm[hidden],.bar[hidden]{display:none}
+.bar{width:min(640px,calc(100% - 32px));margin:14px auto 0;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:1px solid rgba(34,230,255,.5);border-radius:12px;box-shadow:0 0 12px rgba(34,230,255,.2)}
+.bar span{margin-right:auto;font-weight:900;color:var(--cy)}
+.bar .btn{padding:6px 12px;font-size:.85rem}
+.ov{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,9,22,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ov.open{display:flex}
+.panel{position:relative;width:min(100%,440px);max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--cy);border-radius:16px;padding:22px 18px 18px;box-shadow:0 0 26px rgba(34,230,255,.3)}
+.panel.big{width:min(100%,600px)}
+.panel h3{margin:0 0 6px;font-size:1.2rem;font-weight:900;color:#fff;text-shadow:0 0 8px rgba(34,230,255,.5)}
+.sub{margin:0 0 14px;font-size:.85rem;color:var(--mut)}
+.x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1rem;cursor:pointer}
+.panel label{display:block;margin:10px 0 4px;font-size:.85rem;font-weight:700;color:var(--mut)}
+.panel input{width:100%;background:#0b1129;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;font-size:1rem}
+.panel input:focus{outline:0;border-color:var(--cy);box-shadow:0 0 10px rgba(34,230,255,.4)}
+.btn.full{width:100%;margin-top:12px}
+.meta{margin-top:6px;font-size:.74rem;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.toast{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:12px;background:var(--card);border:1px solid var(--cy);color:#fff;font-weight:900;letter-spacing:.06em;white-space:nowrap;text-shadow:0 0 8px rgba(34,230,255,.7);box-shadow:0 0 18px rgba(34,230,255,.45);opacity:0;pointer-events:none;transition:opacity 2s ease}
+.toast.show{opacity:1;transition:opacity .3s ease}
 </style>
 </head>
 <body>
 <header>
-<h1>BAFRA ATATÜRK ORTAOKULU İTİRAF SİTESİ</h1>
-<div class="subtitle">Düşüncelerini saygılı ve güvenli bir şekilde paylaş.</div>
+  <button class="adm" id="admBtn" type="button" aria-label="Yönetici girişi">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+  </button>
+  <h1>BAFRA ATATÜRK ORTAOKULU İTİRAF SİTESİ</h1>
+  <p class="note">NOT: Bu site eğlenceli itiraflar için yapılmıştır. Burada yazılan itirafların kime ait olduğunu site sahibi dahil kimse bilmemektedir. Yazdığınız itiraflar site sahibi tarafından güvende tutulur. (Bu sitede küfür, kavga, cinsel içerik vb. şeyler yasaktır. Bu sitede kavga vb. şeyler olursa bunlardan site sahibi sorumlu değildir.)</p>
 </header>
-<button class="secondary admin-corner" id="adminToggle" type="button" aria-label="Yönetici girişi" title="Yönetici girişi"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="9" cy="7" r="3.3" stroke="currentColor" stroke-width="1.8"/><path d="M2.8 19.2c.5-3.2 2.8-5 6.2-5 2.2 0 3.9.8 5 2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 12.8l.8 1.1 1.4-.1.6 1.3 1.2.7-.4 1.4.4 1.3-1.2.8-.6 1.2-1.4-.1-.8 1.1-1.2-.7-1.3.2-.5-1.3-1.2-.7.4-1.4-.4-1.3 1.2-.8.5-1.2 1.4.1 1.1-1.1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="17.3" cy="17.4" r="1.5" stroke="currentColor" stroke-width="1.2"/></svg></button>
-<button id="openModal" class="floating-compose" type="button" aria-label="İtiraf gönder" title="İtiraf gönder">+</button>
-<main class="wrap">
-<section class="panel">
-<div class="notice"><strong>Önemli:</strong> Burada yazılan itirafların kimin yazdığı site sahibi dahilinde bilinmemektedir. Yazdığınız itiraflar güvenle site sahibi tarafından saklanır.<br><br>(Kavga, tehdit, küfür, taciz vb. şeylerle ilgili yazılar site sahibi tarafından silinmektedir. O konuyla ilgili kavga çıkarsa site sahibi böyle konular hakkında sorumlu değildir.)<br><br>İyi günler.</div>
 
-<div id="status" role="status">Bağlantı hazırlanıyor...</div>
-  <div id="banNotice" class="notice" style="display:none;margin-top:14px;border-left-color:#ff4fc8">
-    <strong id="banTitle">Hesabın engellendi.</strong>
-    <div id="banReason" style="margin-top:6px"></div>
-    <div id="banCountdown" style="margin-top:6px;font-weight:700;color:#42e8ff"></div>
-  </div>
-</section>
-<section class="panel">
-<div class="topline"><h2>Paylaşılan İtiraflar</h2><span id="count">0 gönderi</span></div>
-<div id="posts"><div class="empty">Gönderiler yükleniyor...</div></div>
-</section>
-<footer>Saygılı ol, kişisel bilgileri paylaşma. Site topluluk kurallarına aykırı içerikleri kaldırabilir.</footer>
+<div class="bar" id="bar" hidden>
+  <span>Yönetici modu</span>
+  <button class="btn" id="delBtn" type="button">Silinen mesajlar</button>
+  <button class="btn" id="outBtn" type="button">Çıkış yap</button>
+</div>
+
+<main>
+  <h2>İTİRAFLAR</h2>
+  <div id="list"></div>
 </main>
 
-<div class="modal" id="composeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-<div class="dialog">
-<h2 id="modalTitle">İtirafını yaz</h2>
-<p class="small">Gönderin herkes tarafından görülebilir. Kişisel veya başkasını tanıtan bilgi ekleme.</p>
-<textarea id="confessionText" maxlength="700" placeholder="İtirafını buraya yaz..."></textarea>
-<div class="small" id="charCount">0 / 700</div>
-<div class="actions"><button class="secondary" id="cancelModal">Vazgeç</button><button id="sendPost">Paylaş</button></div>
-<div class="small" id="composeStatus"></div>
-</div>
-</div>
+<button class="fab" id="add" aria-label="İtiraf yaz">+</button>
 
-<div class="modal admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
-<div class="dialog admin-dialog">
-<div class="admin-heading"><h2 id="adminModalTitle">Giriş Seçimi</h2><button class="secondary close-admin" id="closeAdminModal" type="button" aria-label="Kapat">×</button></div>
-<div id="loginChoices">
-  <p class="small">Devam etmek için giriş türünü seç.</p>
-  <div class="actions" style="flex-direction:column">
-    <button id="chooseAdmin" type="button">Admin Girişi</button>
-    <button id="chooseManager" class="secondary" type="button">Yönetici Girişi</button>
+<dialog id="dlg">
+  <h3>İtirafını yaz</h3>
+  <textarea id="txt" maxlength="500" placeholder="İtirafını buraya yaz..."></textarea>
+  <div class="err" id="err" role="alert"></div>
+  <div class="row">
+    <span class="cnt"><span id="n">0</span>/500</span>
+    <div class="btns">
+      <button class="btn" id="cancel" type="button">Vazgeç</button>
+      <button class="btn pri" id="send" type="button">Gönder</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite">ARTIK YÖNETİCİSİN</div>
+
+<div class="ov" id="ovLogin" role="dialog" aria-modal="true" aria-labelledby="lt">
+  <div class="panel">
+    <button class="x" type="button" data-close aria-label="Kapat">✕</button>
+    <h3 id="lt">Yönetici hesabına giriş yap</h3>
+    <p class="sub">Bu bölüm sadece yöneticiler içindir.</p>
+    <form id="lf">
+      <label for="em">E-posta</label>
+      <input id="em" type="email" autocomplete="username" required>
+      <label for="pw">Şifre</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <div class="err" id="lerr" role="alert"></div>
+      <button class="btn pri full" id="lbtn" type="submit">Giriş yap</button>
+    </form>
   </div>
 </div>
-<div id="adminBox" class="admin">
-  <div class="small" id="loginDescription">Firebase hesabınla giriş yap.</div>
-  <div class="adminrow"><input id="adminEmail" type="email" placeholder="E-posta" autocomplete="username" readonly><input id="adminPassword" type="password" placeholder="Şifre" autocomplete="current-password"></div>
-  <p class="small">Bu giriş türü için tanımlı e-posta otomatik seçilir. Şifreni yalnızca Firebase giriş ekranında kullan; site dosyasına kaydedilmez.</p>
-  <div class="actions"><button id="adminLogin" type="button">Giriş Yap</button><button class="secondary" id="backToChoices" type="button">Geri</button><button class="secondary" id="adminLogout" style="display:none" type="button">Çıkış Yap</button></div>
-  <div id="adminStatus" class="small"></div>
-</div>
-</div>
+
+<div class="ov" id="ovDel" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <div class="panel big">
+    <button class="x" type="button" data-close aria-label="Kapat">✕</button>
+    <h3 id="dt">Silinen mesajlar</h3>
+    <p class="sub">Silinen itiraflar burada görünür.</p>
+    <div id="dlist"></div>
+  </div>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
-<script>
-/* Firebase web yapılandırması */
-const firebaseConfig = {
-  apiKey: "AIzaSyD5na4VgXdRcZAwR9Yr0u5jY_iyvrHn6rQ",
-  authDomain: "bafra-aoo-itiraf.firebaseapp.com",
-  projectId: "bafra-aoo-itiraf",
-  storageBucket: "bafra-aoo-itiraf.firebasestorage.app",
-  messagingSenderId: "1068803553784",
-  appId: "1:106880355378:web:e64b594bcfc8dfe10b7e0d",
-  measurementId: "G-NX9C1ZWJHG"
-};
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, updateDoc, getDocs, doc, query, where, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const statusEl = document.getElementById('status');
-const postsEl = document.getElementById('posts');
-const countEl = document.getElementById('count');
-const modal = document.getElementById('composeModal');
-const textArea = document.getElementById('confessionText');
-const composeStatus = document.getElementById('composeStatus');
-let auth, db, functions, currentUser = null, isAdmin = false, isManager = false, currentRole = 'user';
-let unsubscribePosts = null, unsubscribeBan = null, authReady = false, banTimer = null, currentBan = null;
-let selectedLoginMode = 'admin';
-const MODERATOR_EMAILS = {
-  admin: 'efeakar7799@gmail.com',
-  manager: 'efeakar2233@gmail.com'
-};
-const banNotice = document.getElementById('banNotice');
-const banTitle = document.getElementById('banTitle');
-const banReason = document.getElementById('banReason');
-const banCountdown = document.getElementById('banCountdown');
-function showBan(ban){
-  currentBan = ban || null;
-  if(banTimer){clearInterval(banTimer);banTimer=null;}
-  const active = !!(ban && ban.active && (!ban.until || ban.until.toDate().getTime()>Date.now()));
-  banNotice.style.display=active?'block':'none';
-  document.getElementById('posts').classList.toggle('hidden-for-ban',active);
-  document.getElementById('openModal').classList.toggle('hidden-for-ban',active);
-  if(!active){banCountdown.textContent='';return;}
-  banTitle.textContent='Bu hesap engellendi.';
-  banReason.textContent=ban.reason ? 'Sebep: '+ban.reason : 'Engel süren boyunca itirafları göremez ve mesaj yazamazsın.';
-  const update=()=>{
-    if(!ban.until){banCountdown.textContent='Engel süresiz. Yönetici kaldırana kadar devam eder.';return;}
-    const ms=Math.max(0,ban.until.toDate().getTime()-Date.now());
-    if(ms<=0){banCountdown.textContent='Engel süresi doldu. Sayfa yenileniyor…';clearInterval(banTimer);setTimeout(()=>location.reload(),1000);return;}
-    const total=Math.ceil(ms/1000),d=Math.floor(total/86400),h=Math.floor(total%86400/3600),m=Math.floor(total%3600/60),s=total%60;
-    banCountdown.textContent='Engelin kalkmasına kalan: '+(d?d+' gün ':'')+(h? h+' saat ':'')+(m?m+' dakika ':'')+s+' saniye';
-  };
-  update();banTimer=setInterval(update,1000);
-}
-function setModeratorUI(){
-  document.getElementById('adminToggle').style.display=(isAdmin||isManager)?'flex':'flex';
-  document.getElementById('adminLogout').style.display=(isAdmin||isManager)?'inline-block':'none';
-  document.getElementById('adminLogin').style.display=(isAdmin||isManager)?'none':'inline-block';
-}
+const AVATAR = "data:image/png;base64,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";
 
-function setStatus(message){ statusEl.textContent = message; }
-function closeModal(){ modal.classList.remove('open'); composeStatus.textContent=''; }
-document.getElementById('openModal').addEventListener('click',()=>modal.classList.add('open'));
-document.getElementById('cancelModal').addEventListener('click',closeModal);
-modal.addEventListener('click',e=>{if(e.target===modal) closeModal();});
-textArea.addEventListener('input',()=>document.getElementById('charCount').textContent=textArea.value.length+' / 700');
-const adminModal=document.getElementById('adminModal');
-document.getElementById('adminToggle').addEventListener('click',()=>{
-  document.getElementById('loginChoices').style.display='block';
-  document.getElementById('adminBox').classList.remove('show');
-  document.getElementById('adminModalTitle').textContent='Giriş Seçimi';
-  document.getElementById('adminStatus').textContent='';
-  adminModal.classList.add('open');
+const app = initializeApp({
+  apiKey: "AIzaSyDCgi1tl2n2w4COqni-1P8ZUZmMkmk3bJ8",
+  authDomain: "bafra-aoo.firebaseapp.com",
+  projectId: "bafra-aoo",
+  storageBucket: "bafra-aoo.firebasestorage.app",
+  messagingSenderId: "906142760017",
+  appId: "1:906142760017:web:d0e751bc3534bc13a98c70"
 });
-function closeAdminModal(){adminModal.classList.remove('open');}
-function selectLoginMode(mode){
-  selectedLoginMode=mode;
-  document.getElementById('adminEmail').value=MODERATOR_EMAILS[mode];
-  document.getElementById('loginChoices').style.display='none';
-  document.getElementById('adminBox').classList.add('show');
-  document.getElementById('adminModalTitle').textContent=mode==='admin'?'Admin Girişi':'Yönetici Girişi';
-  document.getElementById('loginDescription').textContent='Bu giriş, Firebase üzerinde '+(mode==='admin'?'admin':'yönetici')+' rolü tanımlanmış hesaba aittir.';
-  document.getElementById('adminStatus').textContent='';
-}
-document.getElementById('chooseAdmin').addEventListener('click',()=>selectLoginMode('admin'));
-document.getElementById('chooseManager').addEventListener('click',()=>selectLoginMode('manager'));
-document.getElementById('backToChoices').addEventListener('click',()=>{
-  document.getElementById('adminBox').classList.remove('show');
-  document.getElementById('loginChoices').style.display='block';
-  document.getElementById('adminModalTitle').textContent='Giriş Seçimi';
-  document.getElementById('adminStatus').textContent='';
-});
-document.getElementById('closeAdminModal').addEventListener('click',closeAdminModal);
-adminModal.addEventListener('click',e=>{if(e.target===adminModal)closeAdminModal();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAdminModal();if(modal.classList.contains('open'))closeModal();}});
+const auth = getAuth(app);
+const db = getFirestore(app);
+const col = collection(db, "itiraflar");
+const $ = id => document.getElementById(id);
 
-function safeDate(value){
-  try { const d=value && value.toDate ? value.toDate() : new Date(value); return isNaN(d) ? '' : d.toLocaleString('tr-TR'); }
-  catch(_){ return ''; }
+let justLoggedIn = false, toastTimer = null, verifyErr = "";
+let me = null, admin = false, items = [], loaded = false, loadError = false, unsubDel = null;
+
+/* ---------- Giriş durumu ---------- */
+async function verifyAdmin() {
+  try { await getDocs(query(col, where("deleted", "==", true), limit(1))); return true; }
+  catch (e) { verifyErr = e.code || ""; console.error(e); return false; }
 }
-function renderPosts(snapshot){
-  postsEl.replaceChildren();
-  countEl.textContent=snapshot.size+' gönderi';
-  if(snapshot.empty){ const p=document.createElement('div');p.className='empty';p.textContent='Henüz itiraf paylaşılmamış.';postsEl.appendChild(p);return; }
-  snapshot.forEach(doc=>{
-    const data=doc.data()||{};
-    const article=document.createElement('article'); article.className='post';
-    const head=document.createElement('div');head.className='posthead';
-    const author=document.createElement('span');author.className='author';author.textContent='Kullanıcı';
-    const date=document.createElement('span');date.className='date';date.textContent=safeDate(data.createdAt);
-    head.append(author,date);
-    const message=document.createElement('div');message.className='message';message.textContent=String(data.text||'');
-    article.append(head,message);
-    const canDeleteOwn=!!(currentUser && data.authorUid===currentUser.uid);
-    if(canDeleteOwn || isAdmin || isManager){
-      const del=document.createElement('button');
-      del.className=(isAdmin||isManager)?'danger delete':'own-delete delete';
-      del.type='button';
-      del.textContent=(isAdmin||isManager)?'Gönderiyi Sil':'🗑 Kendi itirafını sil';
-      del.addEventListener('click',async()=>{
-        if(!confirm('Bu gönderiyi silmek istiyor musun?'))return;
-        try{await db.collection('itiraflar').doc(doc.id).delete();}
-        catch(err){alert('Silinemedi: '+err.message);}
-      });
-      article.appendChild(del);
+onAuthStateChanged(auth, async u => {
+  if (!u) { me = null; admin = false; updateAdminUI(); signInAnonymously(auth).catch(() => {}); return; }
+  me = u.uid;
+  if (u.isAnonymous) { admin = false; }
+  else {
+    admin = await verifyAdmin();
+    if (!admin) { justLoggedIn = false; $("lerr").textContent = "Bu hesabın yönetici yetkisi yok" + (verifyErr ? " (" + verifyErr + ")" : "") + "."; await signOut(auth); return; }
+    closeOv($("ovLogin"));
+    if (justLoggedIn) { justLoggedIn = false; showToast(); }
+  }
+  updateAdminUI();
+});
+function showToast() {
+  const t = $("toast");
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 5000);
+}
+function updateAdminUI() {
+  $("bar").hidden = !admin;
+  $("admBtn").hidden = admin;
+  render();
+}
+
+/* ---------- İtirafları dinle ---------- */
+onSnapshot(query(col, where("deleted", "==", false)),
+  snap => {
+    items = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => b.t - a.t);
+    loaded = true; loadError = false; render();
+  },
+  () => { loadError = true; render(); }
+);
+
+/* ---------- Filtre ---------- */
+const EXACT = ["göt","got","bok","aq","amk","pic","piç","seks"];
+const STEM = ["orospu","siktir","sikik","sikeyim","yarrak","yarak","amına","porno","ananı"];
+function hasBad(t) {
+  const words = t.toLocaleLowerCase("tr").split(/[^a-zçğıöşüâîû]+/).filter(Boolean);
+  return words.some(w => EXACT.includes(w) || STEM.some(s => w.startsWith(s)));
+}
+
+/* ---------- Liste ---------- */
+const fmt = t => new Date(t).toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+function info(box, text) {
+  const e = document.createElement("div");
+  e.className = "empty"; e.textContent = text;
+  box.appendChild(e);
+}
+function makeCard(c, extra) {
+  const card = document.createElement("article");
+  card.className = "card";
+  const img = document.createElement("img");
+  img.className = "av"; img.src = AVATAR; img.alt = "";
+  const body = document.createElement("div");
+  body.className = "body";
+  const top = document.createElement("div");
+  top.className = "top";
+  const name = document.createElement("span");
+  name.className = "name"; name.textContent = "KULLANICI";
+  const time = document.createElement("span");
+  time.className = "time"; time.textContent = fmt(c.t);
+  top.append(name, time);
+  const p = document.createElement("p");
+  p.className = "txt"; p.textContent = c.text;
+  body.append(top, p);
+  if (extra) body.appendChild(extra);
+  card.append(img, body);
+  return card;
+}
+function render() {
+  const list = $("list");
+  list.textContent = "";
+  if (loadError) return info(list, "İtiraflar yüklenemedi. İnternetini kontrol edip sayfayı yenile.");
+  if (!loaded) return info(list, "Yükleniyor...");
+  if (!items.length) return info(list, "Henüz itiraf yok. Aşağıdaki + tuşuna basıp ilk itirafı sen yaz.");
+  items.forEach(c => {
+    let btn = null;
+    if (me && (c.uid === me || admin)) {
+      btn = document.createElement("button");
+      btn.className = "del"; btn.textContent = "Sil";
+      btn.onclick = async () => {
+        const msg = c.uid === me ? "Bu itirafı silmek istiyor musun?" : "Bu itirafı silmek istiyor musun? Silinen mesajlar bölümüne taşınır.";
+        if (!confirm(msg)) return;
+        try {
+          await updateDoc(doc(db, "itiraflar", c.id), { deleted: true, deletedAt: Date.now(), deletedBy: c.uid === me ? "yazan kişi" : "yönetici" });
+        } catch (e) { alert("Silinemedi. Tekrar dene."); }
+      };
     }
-    if((isAdmin||isManager) && data.authorUid){
-      const tools=document.createElement('div');tools.className='moderation';
-      const duration=document.createElement('select');
-      duration.setAttribute('aria-label','Engel süresi');
-      const choices=isManager
-        ? [['5m','5 dakika'],['30m','30 dakika'],['1h','1 saat'],['2d','2 gün'],['permanent','Süresiz']]
-        : [['5m','5 dakika'],['30m','30 dakika'],['1h','1 saat'],['2d','2 gün']];
-      choices.forEach(([v,label])=>{const o=document.createElement('option');o.value=v;o.textContent=label;duration.appendChild(o);});
-      const ban=document.createElement('button');ban.className='danger';ban.type='button';ban.textContent='Kullanıcıyı engelle';
-      ban.addEventListener('click',async()=>{
-        if(!confirm('Bu kullanıcının erişimini seçilen süre boyunca engellemek istiyor musun?'))return;
-        try{
-          await functions.httpsCallable('banUser')({targetUid:data.authorUid,duration:duration.value,reason:'Topluluk kuralları ihlali'});
-          alert('Kullanıcı engellendi.');
-        }catch(err){alert('Engelleme başarısız: '+(err.message||err));}
-      });
-      tools.append(duration,ban);
-      if(isManager){
-        const demote=document.createElement('button');demote.className='revoke';demote.type='button';demote.textContent='Admin yetkisini kaldır';
-        demote.addEventListener('click',async()=>{
-          if(!confirm('Bu hesabın admin yetkisini kaldırmak istiyor musun?'))return;
-          try{
-            await functions.httpsCallable('removeAdminRole')({targetUid:data.authorUid});
-            alert('Admin yetkisi kaldırıldı.');
-          }catch(err){alert('İşlem başarısız: '+(err.message||err));}
-        });
-        tools.appendChild(demote);
-      }
-      article.appendChild(tools);
-    }
-    postsEl.appendChild(article);
+    list.appendChild(makeCard(c, btn));
   });
 }
 
-function listenPosts(){
-  if(unsubscribePosts) unsubscribePosts();
-  if(currentBan && currentBan.active && (!currentBan.until || currentBan.until.toDate().getTime()>Date.now()))return;
-  unsubscribePosts=db.collection('itiraflar').orderBy('createdAt','desc').limit(100).onSnapshot(renderPosts,err=>{
-    setStatus('Gönderiler yüklenemedi. Firestore güvenlik kurallarını kontrol et. ('+err.code+')');
-  });
+/* ---------- Ekranlar (bulanık arka plan) ---------- */
+function openOv(el) { el.classList.add("open"); }
+function closeOv(el) {
+  el.classList.remove("open");
+  if (el === $("ovDel") && unsubDel) { unsubDel(); unsubDel = null; }
 }
-async function handleAuthUser(user){
-  currentUser=user;
-  authReady=!!user;
-  isAdmin=false;isManager=false;currentRole='user';
-  if(unsubscribePosts){unsubscribePosts();unsubscribePosts=null;}
-  if(unsubscribeBan){unsubscribeBan();unsubscribeBan=null;}
-  showBan(null);
-  if(user && !user.isAnonymous){
-    const token=await user.getIdTokenResult(true);
-    currentRole=token.claims.role||'user';
-    isAdmin=currentRole==='admin';
-    isManager=currentRole==='manager';
-    if((selectedLoginMode==='admin' && currentRole!=='admin') ||
-       (selectedLoginMode==='manager' && currentRole!=='manager')){
-      document.getElementById('adminStatus').textContent='Bu hesap seçtiğin giriş türüne ait yetkiye sahip değil. Hesap rolünü kontrol et.';
-    }else{
-      document.getElementById('adminStatus').textContent=isAdmin?'Admin girişi başarılı.':isManager?'Yönetici girişi başarılı.':'Bu hesapta moderatör yetkisi yok.';
-    }
-  }
-  setModeratorUI();
-  if(user){
-    unsubscribeBan=db.collection('userBans').doc(user.uid).onSnapshot(doc=>{
-      const ban=doc.exists?doc.data():null;
-      showBan(ban);
-      if(ban && ban.active && (!ban.until || ban.until.toDate().getTime()>Date.now())){
-        if(unsubscribePosts){unsubscribePosts();unsubscribePosts=null;}
-        postsEl.replaceChildren();
-        countEl.textContent='Erişim engellendi';
-        setStatus('Engel süren boyunca itiraflar gizlidir.');
-      }else{
-        setStatus('Bağlantı kuruldu. İtirafları görüntüleyebilirsin.');
-        listenPosts();
-      }
-    },err=>setStatus('Engel durumu kontrol edilemedi: '+err.code));
-  }
-}
-async function start(){
-  try{
-    firebase.initializeApp(firebaseConfig);
-    auth=firebase.auth();db=firebase.firestore();functions=firebase.app().functions('us-central1');
-    auth.onAuthStateChanged(async user=>{
-      try{
-        await handleAuthUser(user);
-        if(!user) await auth.signInAnonymously();
-      }catch(err){console.error(err);setStatus('Oturum kontrol edilemedi: '+err.message);}
-    });
-  }catch(err){
-    console.error(err);
-    setStatus('Bağlantı kurulamadı. Firebase ayarlarını ve Anonymous girişini kontrol et. ('+err.code+')');
-  }
-}
-
-document.getElementById('sendPost').addEventListener('click',async()=>{
-  const text=textArea.value.trim();
-  if(text.length<3){composeStatus.textContent='Lütfen en az 3 karakter yaz.';return;}
-  if(text.length>700){composeStatus.textContent='En fazla 700 karakter yazabilirsin.';return;}
-  if(!currentUser || !authReady){
-    composeStatus.textContent='Sunucuya henüz bağlanılamadı. Sayfayı yenileyip tekrar dene.';
-    return;
-  }
-  if(currentBan && currentBan.active && (!currentBan.until || currentBan.until.toDate().getTime()>Date.now())){
-    composeStatus.textContent='Engellendiğin için mesaj gönderemezsin.';
-    return;
-  }
-  const btn=document.getElementById('sendPost');btn.disabled=true;btn.textContent='Gönderiliyor…';
-  try{
-    await db.collection('itiraflar').add({text,createdAt:firebase.firestore.FieldValue.serverTimestamp(),authorUid:currentUser.uid});
-    textArea.value='';document.getElementById('charCount').textContent='0 / 700';
-    composeStatus.textContent='Gönderin paylaşıldı.';setTimeout(closeModal,700);
-  }catch(err){composeStatus.textContent='Paylaşılamadı: '+err.message;}
-  finally{btn.disabled=false;btn.textContent='Paylaş';}
+document.querySelectorAll(".ov").forEach(ov => {
+  ov.addEventListener("click", e => { if (e.target === ov || e.target.closest("[data-close]")) closeOv(ov); });
 });
-document.getElementById('adminLogin').addEventListener('click',async()=>{
-  const email=document.getElementById('adminEmail').value.trim();
-  const password=document.getElementById('adminPassword').value;
-  const out=document.getElementById('adminStatus');
-  const requiredEmail=MODERATOR_EMAILS[selectedLoginMode];
-  if(email.toLowerCase()!==requiredEmail){out.textContent='Seçtiğin giriş için doğru hesap seçilemedi. Geri dönüp giriş türünü yeniden seç.';return;}
-  if(!password){out.textContent='Şifreni gir.';return;}
-  try{
-    await auth.signInWithEmailAndPassword(email,password);
-    await auth.currentUser.getIdToken(true);
-    const token=await auth.currentUser.getIdTokenResult(true);
-    const required=selectedLoginMode==='admin'?'admin':'manager';
-    if(token.claims.role!==required){
-      await auth.signOut();
-      await auth.signInAnonymously();
-      out.textContent='Bu hesap '+(required==='admin'?'admin':'yönetici')+' rolünde değil.';
-      return;
-    }
-    out.textContent='Giriş başarılı.';
-    document.getElementById('adminPassword').value='';
-    closeAdminModal();
-  }catch(err){out.textContent='Giriş başarısız: '+err.message;}
-});
-document.getElementById('adminLogout').addEventListener('click',async()=>{
-  try{
-    if(unsubscribePosts){unsubscribePosts();unsubscribePosts=null;}
-    if(unsubscribeBan){unsubscribeBan();unsubscribeBan=null;}
-    await auth.signOut();await auth.signInAnonymously();
-    document.getElementById('adminPassword').value='';
-    document.getElementById('adminStatus').textContent='Çıkış yapıldı.';
-  }catch(err){document.getElementById('adminStatus').textContent=err.message;}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") document.querySelectorAll(".ov.open").forEach(closeOv);
 });
 
-start();
+/* ---------- Yönetici girişi ---------- */
+$("admBtn").onclick = () => { $("lerr").textContent = ""; $("pw").value = ""; openOv($("ovLogin")); $("em").focus(); };
+function loginMsg(code) {
+  if (["auth/invalid-credential","auth/wrong-password","auth/user-not-found","auth/invalid-email"].includes(code)) return "E-posta ya da şifre yanlış.";
+  if (code === "auth/too-many-requests") return "Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.";
+  if (code === "auth/operation-not-allowed") return "E-posta/şifre girişi Firebase’de henüz açılmamış.";
+  if (code === "auth/network-request-failed") return "İnternet bağlantısı yok.";
+  return "Giriş yapılamadı" + (code ? " (" + code + ")" : "") + ".";
+}
+$("lf").onsubmit = async e => {
+  e.preventDefault();
+  const lerr = $("lerr"), lbtn = $("lbtn");
+  lerr.textContent = "";
+  lbtn.disabled = true; lbtn.textContent = "Giriş yapılıyor...";
+  justLoggedIn = true;
+  try {
+    await signInWithEmailAndPassword(auth, $("em").value.trim(), $("pw").value);
+    $("pw").value = "";
+  } catch (er) {
+    console.error(er);
+    justLoggedIn = false;
+    lerr.textContent = loginMsg(er.code);
+  }
+  lbtn.disabled = false; lbtn.textContent = "Giriş yap";
+};
+$("outBtn").onclick = () => signOut(auth);
+
+/* ---------- Silinen mesajlar (sadece yönetici) ---------- */
+$("delBtn").onclick = () => {
+  const box = $("dlist");
+  box.textContent = "";
+  info(box, "Yükleniyor...");
+  openOv($("ovDel"));
+  if (unsubDel) unsubDel();
+  unsubDel = onSnapshot(query(col, where("deleted", "==", true)),
+    snap => {
+      const arr = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));
+      box.textContent = "";
+      if (!arr.length) return info(box, "Silinen mesaj yok.");
+      arr.forEach(c => {
+        const m = document.createElement("div");
+        m.className = "meta";
+        m.textContent = "Silen: " + (c.deletedBy || "bilinmiyor") + ". Silinme: " + (c.deletedAt ? fmt(c.deletedAt) : "bilinmiyor") + ".";
+        box.appendChild(makeCard(c, m));
+      });
+    },
+    () => { box.textContent = ""; info(box, "Silinen mesajlar yüklenemedi."); }
+  );
+};
+
+/* ---------- İtiraf yazma ---------- */
+const dlg = $("dlg"), txt = $("txt"), err = $("err"), n = $("n"), send = $("send");
+$("add").onclick = () => { txt.value = ""; n.textContent = "0"; err.textContent = ""; dlg.showModal(); txt.focus(); };
+$("cancel").onclick = () => dlg.close();
+txt.oninput = () => { n.textContent = txt.value.length; err.textContent = ""; };
+send.onclick = async () => {
+  const v = txt.value.trim();
+  if (!v) { err.textContent = "Önce bir şeyler yaz."; return; }
+  if (hasBad(v)) { err.textContent = "Küfür ve uygunsuz sözlere izin verilmiyor. Lütfen düzenle."; return; }
+  if (!me) { err.textContent = "Bağlantı kuruluyor, birazdan tekrar dene."; return; }
+  send.disabled = true;
+  try {
+    await addDoc(col, { uid: me, text: v, t: Date.now(), deleted: false });
+    dlg.close();
+  } catch (e) { err.textContent = "Gönderilemedi. İnternetini kontrol edip tekrar dene."; }
+  send.disabled = false;
+};
+render();
 </script>
 </body>
 </html>
