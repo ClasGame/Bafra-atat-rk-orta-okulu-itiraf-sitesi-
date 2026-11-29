@@ -152,12 +152,19 @@ let justLoggedIn = false, toastTimer = null, verifyErr = "";
 let me = null, admin = false, items = [], loaded = false, loadError = false, unsubDel = null;
 
 /* ---------- Giriş durumu ---------- */
+let anonTries = 0;
+function ensureAnon() {
+  return signInAnonymously(auth).catch(e => {
+    console.error(e);
+    if (e.code === "auth/network-request-failed" && ++anonTries < 4) setTimeout(ensureAnon, 2000 * anonTries);
+  });
+}
 async function verifyAdmin() {
   try { await getDocs(query(col, where("deleted", "==", true), limit(1))); return true; }
   catch (e) { verifyErr = e.code || ""; console.error(e); return false; }
 }
 onAuthStateChanged(auth, async u => {
-  if (!u) { me = null; admin = false; updateAdminUI(); signInAnonymously(auth).catch(() => {}); return; }
+  if (!u) { me = null; admin = false; updateAdminUI(); ensureAnon(); return; }
   me = u.uid;
   if (u.isAnonymous) { admin = false; }
   else {
@@ -320,10 +327,17 @@ send.onclick = async () => {
   const v = txt.value.trim();
   if (!v) { err.textContent = "Önce bir şeyler yaz."; return; }
   if (hasBad(v)) { err.textContent = "Küfür ve uygunsuz sözlere izin verilmiyor. Lütfen düzenle."; return; }
-  if (!me) { err.textContent = "Bağlantı kuruluyor, birazdan tekrar dene."; return; }
+  let uid = me || (auth.currentUser && auth.currentUser.uid);
+  if (!uid) {
+    try { uid = (await signInAnonymously(auth)).user.uid; }
+    catch (e) {
+      err.textContent = e.code === "auth/network-request-failed" ? "İnternet bağlantısı yok." : "Bağlantı kurulamadı (" + (e.code || "hata") + ").";
+      return;
+    }
+  }
   send.disabled = true;
   try {
-    await addDoc(col, { uid: me, text: v, t: Date.now(), deleted: false });
+    await addDoc(col, { uid: uid, text: v, t: Date.now(), deleted: false });
     dlg.close();
   } catch (e) { err.textContent = "Gönderilemedi. İnternetini kontrol edip tekrar dene."; }
   send.disabled = false;
